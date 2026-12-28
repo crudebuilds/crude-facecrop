@@ -1,17 +1,15 @@
 <template>
-  <!--img alt="Vue logo" src="./assets/logo.png" -->
-  <ImageCrop msg="Image Cropper"/>
+  <ImageCrop />
 </template>
 
 <script>
-import ImageCrop from './components/ImageCrop.vue'
+import ImageCrop from "./components/ImageCrop.vue";
 
 export default {
-  name: 'App',
+  name: "App",
   components: {
-    ImageCrop
-  }
-  
-}
+    ImageCrop,
+  },
+};
 </script>
 

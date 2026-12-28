@@ -1,39 +1,41 @@
-# vue-facecrop
+# Crude Facecrop
 
-Crop an Image 
-Uploaded Image is scaled up to meet at least 600x800. Cropped is to saved as 600x800 px
+A small, browser-based image cropper. Choose an aspect ratio or exact pixel dimensions, optionally center the crop on the largest detected face, and download a resized JPEG.
 
-This simple page use the superb https://github.com/advanced-cropper/vue-advanced-cropper
+## Requirements
 
-## Browser-App
-The Images are not processed serverside, the Imges stays in the Browser-Window
+- Node.js 22.12 or newer (Node.js 24 LTS recommended)
+- npm 10.9 or newer
 
-## Screenshots
-![screenshot](/doc/media/screenshot.jpg?raw=true "Screenshot")
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. To make a production build:
+
+```sh
+npm run build
+npm run preview
+```
 
 ## Docker
 
-```docker run --rm -p 80:8080 mschwehl/vue-facecrop:latest```
+The image builds the app with Node.js and serves the static production files with Nginx on port 8080:
 
-# TODO
-- Settings are just a mockup, code to make them work
-- Face-Detect
-
----
-## Project setup
-```
-npm install
+```sh
+docker build -t crude-facecrop .
+docker run --rm -p 8080:8080 crude-facecrop
 ```
 
-### Compiles and hot-reloads for development
-```
-npm run serve
-```
+Then open <http://localhost:8080>.
 
-### Compiles and minifies for production
-```
-npm run build
-```
+## Privacy
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Selected images are opened locally by the browser. Cropping, face detection, and resizing happen on-device; the app does not upload photos or detection results. Face autofocus downloads the MediaPipe WebAssembly runtime from Google's CDN and the BlazeFace model from Hugging Face on first use, so face detection requires an internet connection. MediaPipe also sends runtime diagnostics to Google; those requests do not contain image pixels or face detections.
+
+## Credits
+
+Cropping is powered by [vue-advanced-cropper](https://github.com/advanced-cropper/vue-advanced-cropper), face detection by [MediaPipe Face Detector](https://developers.google.com/edge/mediapipe/solutions/vision/face_detector) (Apache-2.0), and high-quality resizing by [Pica](https://github.com/nodeca/pica).
