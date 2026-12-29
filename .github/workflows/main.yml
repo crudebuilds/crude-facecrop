@@ -38,6 +38,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: mschwehl/vue-facecrop:latest
+          tags: mschwehl/crudecrop:latest
           cache-from: type=gha
           cache-to: type=gha,mode=max
