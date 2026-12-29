@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@font-face { font-family: Barlow; font-weight: 400; src: url("./assets/fonts/barlow-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url("./assets/fonts/barlow-600.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Workbench; src: url("./assets/fonts/workbench.woff2") format("woff2"); font-display: swap; }
+
+@theme {
+  --font-sans: Barlow, "Segoe UI", sans-serif;
+  --font-mark: Workbench, monospace;
+
+  --color-petrol: #0b3640;
+  --color-sulphur: #f5cf55;
+  --color-sulphur-light: #ffe07a;
+  --color-ink: #1b2326;
+  --color-paper: #f1f3f3;
+  --color-line: #d5dbdc;
+  /* A photographer's grey card, 18 % reflection: colours of skin look right beside it. */
+  --color-card: #777777;
+
+  --color-good: #1c7443;
+  --color-accepted: #985a00;
+  --color-bad: #b3261e;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-ink; }
+  :focus-visible { @apply outline-4 outline-offset-2 outline-sulphur; }
+}
