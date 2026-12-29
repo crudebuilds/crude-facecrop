@@ -30,9 +30,11 @@ The limits follow the template for German ID photos and the technical guideline 
 | Middle of the face, from the left | 45 to 55 % | |
 | Tilt of the head | up to 2° | up to 8° |
 
+The app also looks at the background in the upper corners of the frame. It should be plain and white for an online application, and plain and light for a printed photo. There is no official number for that, so the limits in [background.js](src/lib/background.js) are our own. The app only tells you; it doesn't change the background.
+
 The crown is hidden by the hair, so the app estimates it from the eyes and the chin. Look at the upper dashed line before you download.
 
-The app doesn't judge the background, the light, the expression or glasses. German passport and ID card offices have only taken digital photos made there or sent by a photographer since May 2025, so the print format is for everything else that needs a paper photo.
+The app doesn't judge the light on the face, the expression or glasses. German passport and ID card offices have only taken digital photos made there or sent by a photographer since May 2025, so the print format is for everything else that needs a paper photo.
 
 ## Run it
 

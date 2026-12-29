@@ -1,11 +1,12 @@
 import { computed, onScopeDispose, ref, shallowRef } from "vue";
+import { readPixels } from "../lib/background.js";
 import { checkCrop } from "../lib/checks.js";
 import { findFaces } from "../lib/faceFinder.js";
 import { centreCrop, fitFace, limited, withRatio } from "../lib/geometry.js";
 
 /** The open photo, the face in it, and the frame that lies on it. `format` is a ref to one of the formats. */
 export function usePhoto(format) {
-  const photo = shallowRef(null); // { url, name, image, width, height }
+  const photo = shallowRef(null); // { url, name, image, width, height, pixels }
   const face = shallowRef(null);
   const crop = shallowRef(null);
   const message = ref("");
@@ -49,8 +50,10 @@ export function usePhoto(format) {
       image.src = url;
       await image.decode();
       if (request !== latest) return URL.revokeObjectURL(url);
+      const size = { width: image.naturalWidth, height: image.naturalHeight };
+      const pixels = readPixels(image, size);
       close();
-      photo.value = { url, name, image, width: image.naturalWidth, height: image.naturalHeight };
+      photo.value = { url, name, image, ...size, pixels };
       place();
     } catch {
       URL.revokeObjectURL(url);

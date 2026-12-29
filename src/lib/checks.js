@@ -1,3 +1,4 @@
+import { judgeBackground, readBackground } from "./background.js";
 import { degrees, isFilled, RULES, toFrame } from "./geometry.js";
 
 const percent = (part) => `${Math.round(part * 100)} %`;
@@ -46,6 +47,9 @@ export function checkCrop({ crop, photo, face, format }) {
       hint: by <= RULES.tilt.good ? "" : `Turn the photo to the ${tilt > 0 ? "left" : "right"}.`,
     });
   }
+
+  const background = format.background && face && photo.pixels ? readBackground(crop, photo) : null;
+  if (background) checks.push({ id: "background", name: "Background", ...judgeBackground(background, format.background) });
 
   const enlarged = format.height / crop.height;
   checks.push({
