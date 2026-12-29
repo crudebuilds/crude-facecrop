@@ -1,32 +1,29 @@
 {
-  "name": "vue-facecrop",
+  "name": "crude-facecrop",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.8.2"
+  },
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build"
+    "dev": "vite --host 0.0.0.0",
+    "serve": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run"
   },
   "dependencies": {
-    "canvas": "^2.11.2",
-    "face-api.js": "^0.20.0",
-    "math-expression-evaluator": "^2.0.2",
-    "pica": "^9.0.1",
-    "vue": "^3.2.13",
-    "vue-advanced-cropper": "^2.8.8",
-    "vuex": "^4.0.0"
+    "@mediapipe/tasks-vision": "1.5.0",
+    "pica": "^10.0.3",
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@types/pica": "^9.0.1",
-    "@vue/cli-plugin-vuex": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
-    "autoprefixer": "^10.4.14",
-    "postcss": "^8.4.21",
-    "tailwindcss": "^3.3.1"
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead",
-    "not ie 11"
-  ]
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
 }
