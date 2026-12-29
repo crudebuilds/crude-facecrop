@@ -35,7 +35,7 @@ jobs:
       - uses: docker/metadata-action@v6.2.0
         id: meta
         with:
-          images: mschwehl/crudecrop
+          images: mschwehl/crude-facecrop
           tags: |
             type=semver,pattern={{version}}
             type=raw,value=latest

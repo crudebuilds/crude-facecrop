@@ -22,4 +22,4 @@ Crude Facecrop has been rebuilt around one job: a photo with the face in the rig
 
 - Vue 3.5, Vite 8 and Tailwind CSS 4. The cropping library is gone.
 - Tests for the geometry, the background check and the print resolution. They also run on every push to `main` and `develop`, and on pull requests to them.
-- The Docker image is now called `mschwehl/crudecrop` instead of `mschwehl/vue-facecrop`. It uses nginx 1.30 and sends compressed files.
+- The Docker image is now called `mschwehl/crude-facecrop` instead of `mschwehl/vue-facecrop`. It uses nginx 1.30 and sends compressed files.

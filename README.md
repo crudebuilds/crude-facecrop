@@ -41,14 +41,14 @@ The app doesn't judge the light on the face, the expression or glasses. German p
 With Docker, then open <http://localhost:8080>:
 
 ```sh
-docker run --rm -p 8080:8080 mschwehl/crudecrop
+docker run --rm -p 8080:8080 mschwehl/crude-facecrop
 ```
 
 To build the image yourself:
 
 ```sh
-docker build -t crudecrop .
-docker run --rm -p 8080:8080 crudecrop
+docker build -t crude-facecrop .
+docker run --rm -p 8080:8080 crude-facecrop
 ```
 
 With Node.js 22.12 or newer:
